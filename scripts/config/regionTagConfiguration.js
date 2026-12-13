@@ -147,8 +147,13 @@ export function doesRegionUpdateAffectWebs(changed) {
 
 function readRegionTagFlag(document, namespace) {
   if (typeof document?.getFlag === "function") {
-    const value = document.getFlag(namespace, REGION_TAG_FLAG_KEYS.TAGS);
-    if (value !== undefined) return value;
+    try {
+      const value = document.getFlag(namespace, REGION_TAG_FLAG_KEYS.TAGS);
+      if (value !== undefined) return value;
+    } catch (error) {
+      if (namespace !== AMBIENT_CRITTERS_REGION_TAG_FLAG_NAMESPACE) throw error;
+      // Foundry can reject the optional package's scope even when its flags are stored.
+    }
   }
 
   return (
