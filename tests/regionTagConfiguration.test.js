@@ -32,6 +32,19 @@ test("Dynamic Webs recognises its own and Ambient Critters Region tags", () => {
   assert.deepEqual(getRegionTags(region), ["crypt", "shared", "water-dock"]);
 });
 
+test("Region tags remain readable when Foundry rejects an inactive Ambient Critters scope", () => {
+  const region = {
+    _source: { flags: { "ambient-critters": { regionTags: ["Area 2"] } } },
+    getFlag(namespace) {
+      if (namespace === "dynamic-webs") return ["Crypt"];
+      throw new Error(`Flag scope "${namespace}" is not valid or not currently active`);
+    }
+  };
+
+  assert.deepEqual(getRegionTags(region), ["crypt", "area-2"]);
+  assert.deepEqual(getRegionTags({ ...region, _source: undefined }), ["crypt"]);
+});
+
 test("Confine and Exclude reject exact role reuse", () => {
   assert.throws(() => validateRegionTagListsAreUnique({
     confine: ["Crypt"],
