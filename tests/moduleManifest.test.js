@@ -44,9 +44,9 @@ test(
       moduleManifest.version
     );
 
-    const releaseRoot = `https://github.com/SamF111/dynamic-webs/releases/download/v${moduleManifest.version}`;
-    assert.equal(moduleManifest.manifest, `${releaseRoot}/module.json`);
-    assert.equal(moduleManifest.download, `${releaseRoot}/module.zip`);
+    const releasesUrl = "https://github.com/SamF111/dynamic-webs/releases";
+    assert.equal(moduleManifest.manifest, `${releasesUrl}/latest/download/module.json`);
+    assert.equal(moduleManifest.download, `${releasesUrl}/download/v${moduleManifest.version}/module.zip`);
     assert.equal(moduleManifest.relationships.requires, undefined);
 
     assert.deepEqual(

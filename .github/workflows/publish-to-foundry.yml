@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing published GitHub release tag, for example v0.7.0"
+        description: "Existing published GitHub release tag, for example v1.0.0"
         required: true
         type: string
       dry_run_only:
@@ -85,14 +85,15 @@ jobs:
           version = os.environ["VERSION"]
 
           manifest = json.loads(Path("module.json").read_text("utf-8"))
-          expected_manifest = (
-              f"https://github.com/{repository}/releases/download/"
-              f"{tag}/module.json"
-          )
-          expected_download = (
-              f"https://github.com/{repository}/releases/download/"
-              f"{tag}/module.zip"
-          )
+          releases_url = f"https://github.com/{repository}/releases"
+          release_manifest_url = f"{releases_url}/download/{tag}/module.json"
+          update_manifest_url = f"{releases_url}/latest/download/module.json"
+          expected_download = f"{releases_url}/download/{tag}/module.zip"
+
+          allowed_update_manifest_urls = {update_manifest_url}
+          if tag == "v0.7.0":
+              # Keep the existing release usable for manual validation.
+              allowed_update_manifest_urls.add(release_manifest_url)
 
           errors = []
           if manifest.get("id") != "dynamic-webs":
@@ -102,8 +103,8 @@ jobs:
                   f"Manifest version {manifest.get('version')} does not "
                   f"match tag version {version}."
               )
-          if manifest.get("manifest") != expected_manifest:
-              errors.append("Manifest URL is not version-specific or is incorrect.")
+          if manifest.get("manifest") not in allowed_update_manifest_urls:
+              errors.append("The manifest field must point to the latest release manifest.")
           if manifest.get("download") != expected_download:
               errors.append("Download URL is not version-specific or is incorrect.")
 
@@ -115,8 +116,11 @@ jobs:
               corrupt = package.testzip()
               if corrupt:
                   raise SystemExit(f"Corrupt release ZIP entry: {corrupt}")
-              if "dynamic-webs/module.json" not in package.namelist():
-                  raise SystemExit("module.zip lacks dynamic-webs/module.json")
+              packaged_manifest = "dynamic-webs/module.json"
+              if packaged_manifest not in package.namelist():
+                  raise SystemExit(f"module.zip lacks {packaged_manifest}")
+              if json.loads(package.read(packaged_manifest)) != manifest:
+                  raise SystemExit("The packaged and standalone manifests differ.")
 
           compatibility = manifest.get("compatibility", {})
           payload = {
@@ -124,7 +128,7 @@ jobs:
               "dry-run": True,
               "release": {
                   "version": manifest["version"],
-                  "manifest": expected_manifest,
+                  "manifest": release_manifest_url,
                   "notes": (
                       f"https://github.com/{repository}/releases/tag/{tag}"
                   ),

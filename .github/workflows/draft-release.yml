@@ -131,8 +131,7 @@ jobs:
           manifest["version"] = version
           manifest["url"] = f"https://github.com/{repository}"
           manifest["manifest"] = (
-              f"https://github.com/{repository}/releases/download/"
-              f"{tag}/module.json"
+              f"https://github.com/{repository}/releases/latest/download/module.json"
           )
           manifest["download"] = (
               f"https://github.com/{repository}/releases/download/"
@@ -217,10 +216,13 @@ jobs:
 
       - name: Validate release archive
         shell: bash
+        env:
+          TAG: ${{ steps.metadata.outputs.tag }}
         run: |
           python3 <<'PY'
           from pathlib import Path
           import json
+          import os
           import zipfile
 
           archive = Path("build/module.zip")
@@ -247,10 +249,16 @@ jobs:
               manifest = json.loads(
                   package.read("dynamic-webs/module.json")
               )
-              if manifest["download"].endswith("/latest/download/module.zip"):
-                  raise SystemExit(
-                      "Packaged manifest must use a version-specific URL."
-                  )
+              asset_manifest = json.loads(Path("build/module.json").read_text("utf-8"))
+              if manifest != asset_manifest:
+                  raise SystemExit("The packaged and standalone manifests differ.")
+
+              releases_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases"
+              tag = os.environ["TAG"]
+              if manifest.get("manifest") != f"{releases_url}/latest/download/module.json":
+                  raise SystemExit("The packaged manifest must point to the latest release manifest.")
+              if manifest.get("download") != f"{releases_url}/download/{tag}/module.zip":
+                  raise SystemExit("The packaged download URL must point to the archive for this tag.")
 
           print(f"Validated {archive.stat().st_size:,} byte module.zip")
           PY

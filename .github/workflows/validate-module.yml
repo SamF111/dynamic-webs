@@ -106,9 +106,9 @@ jobs:
 
           if (
             moduleManifest.manifest !==
-            `${expectedRepository}/releases/download/v${moduleManifest.version}/module.json`
+            `${expectedRepository}/releases/latest/download/module.json`
           ) {
-            errors.push("module.json manifest must point to its versioned release asset.");
+            errors.push("module.json manifest must point to the latest release manifest.");
           }
 
           if (
