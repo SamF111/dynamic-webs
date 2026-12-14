@@ -10,4 +10,4 @@ The settings page links to Ambient Critters only when it is absent from Foundry'
 
 Movement diagnostics now freeze their query-owned objects directly. Each callback still receives a fresh, deeply frozen snapshot with ordinary object prototypes and the same fields. Observer failures remain isolated and nested queries are safe. This reduces opt-in profiling overhead; normal gameplay does not create these diagnostics.
 
-Version and release asset URLs target 1.0.0. Release assets must be published separately before those URLs can deliver an update. The Ambient Critters project URL must be publicly accessible before release.
+The installed manifest uses the latest published GitHub release for update checks. Its download URL and the manifest URL submitted to the Foundry package directory point to the specific release. Existing 0.7.0 installations use a versioned manifest URL, so verify the upgrade through the Foundry package directory once 1.0.0 is listed. The Ambient Critters project URL must be publicly accessible before release.
