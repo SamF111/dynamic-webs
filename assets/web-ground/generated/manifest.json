@@ -4,7 +4,7 @@
     "name": "Dynamic Webs procedural ground-web asset generator",
     "version": "1.0.0",
     "masterSeed": "dynamic-webs:web-ground-assets:v1",
-    "generatedAt": "2026-12-14T19:19:14.588856+00:00",
+    "generatedAt": "2026-12-16T16:42:06.151681+00:00",
     "deterministicContent": true,
     "authoredFibreStandard": "span-visibility-v1",
     "topology": "irregular-radial-sheet"
