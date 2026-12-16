@@ -30,7 +30,10 @@ test('standalone GM gets one self-whisper; repeat ready and concurrent calls do 
   assert.deepEqual(h.calls[0].whisper,['gm-1']);
   assert.equal(h.calls[0].user,'gm-1');
   assert.equal(h.calls[0].blind,false);
+  assert.match(h.calls[0].content,/began as part of the spider behaviour in Ambient Critters/);
   assert.match(h.calls[0].content,/Both modules work independently/);
+  assert.match(h.calls[0].content,/one-time message and the only prompt Dynamic Webs will send you about Ambient Critters in this world/);
+  assert.match(h.calls[0].content,/Thank you for using this module\./);
   assert.equal(h.flags.get(RELEASE_NOTICE_KEY),true);
   h.messages.length=0;
   assert.equal(await showReleaseNotice(),false);
