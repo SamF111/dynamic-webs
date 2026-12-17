@@ -44,7 +44,7 @@ async function deliverNotice(game,user) {
       content:'<h3>Welcome to Dynamic Webs 1.0</h3>' +
         '<p>Dynamic Webs began as part of the spider behaviour in Ambient Critters before it was split into its own module. When both modules are enabled, small critters can become caught in webs, and spiders can interact with them.</p>' +
         '<p>Both modules work independently. Ambient Critters is free and entirely optional.</p>' +
-        `<p><a href="${COMPANION.url}" target="_blank" rel="noopener noreferrer">Explore Ambient Critters</a></p>` +
+        `<p><a href="https://foundryvtt.com/packages/${COMPANION.id}" target="_blank" rel="noopener noreferrer">Explore Ambient Critters</a></p>` +
         '<p>This is a one-time message and the only prompt Dynamic Webs will send you about Ambient Critters in this world. Thank you for using this module.</p>',
       flags:{'dynamic-webs':{[RELEASE_NOTICE_KEY]:user.id}}
     });
