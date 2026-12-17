@@ -546,6 +546,38 @@ test("the responsible GM opens generated secret doors instead of destroying web 
   }
 });
 
+test("the GM honors the placed token's protection before validating a crossing", () => {
+  const environment = createEnvironment({ isGM: true });
+
+  try {
+    registerWebMutableStateSocket(environment.runtime);
+    const handler = environment.socketHandlers.get("module.dynamic-webs");
+    const request = {
+      type: "token-span-movement-request",
+      requestId: "player-a:token-a:protected:1",
+      requesterUserId: "player-a",
+      sceneId: "scene-a",
+      tokenId: "token-a",
+      movementFrom: { x: 50, y: 50 },
+      movementTo: { x: 250, y: 50 },
+      segmentFrom: { x: 100, y: 50 },
+      segmentTo: { x: 150, y: 50 },
+      sentAt: Date.now()
+    };
+    environment.tokenDocument.flags = { "dynamic-webs": { preserveWebs: true } };
+    handler(request);
+    assert.equal(environment.movementQueries.length, 0);
+    assert.equal(environment.destroyed.length, 0);
+
+    environment.tokenDocument.flags["dynamic-webs"].preserveWebs = false;
+    handler({ ...request, requestId: "player-a:token-a:protected:2" });
+    assert.equal(environment.movementQueries.length, 1);
+    assert.equal(environment.destroyed.length, 1);
+  } finally {
+    environment.restore();
+  }
+});
+
 test("the GM rejects movement requests whose declared path is unrelated to the authoritative TokenDocument", () => {
   const environment =
     createEnvironment({

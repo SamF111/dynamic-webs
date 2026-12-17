@@ -5,6 +5,51 @@ import {
   TokenSpanWebInteractionController
 } from "../scripts/interactions/TokenSpanWebInteractionController.js";
 
+test("token protection skips pre-move, pre-update and rendered movement for either crossing action", () => {
+  const previousGame = globalThis.game;
+  const previousCanvas = globalThis.canvas;
+  const token = {
+    id: "protected",
+    x: 0, y: 0, width: 1, height: 1, elevation: 0,
+    parent: { id: "scene-a" },
+    flags: { "dynamic-webs": { preserveWebs: true } }
+  };
+  let crossingAction = "destroy-web";
+  const service = {
+    getState: () => ({
+      active: true,
+      sceneId: "scene-a",
+      levels: [{ id: "base", elevationBand: { bottom: 0, top: 9 } }],
+      spanWebBehaviour: { crossingAction, secretDoor: true }
+    }),
+    queryMovementIntersections: () => assert.fail("Protected movement must not affect spans")
+  };
+  globalThis.game = { user: { id: "gm", isGM: true } };
+  globalThis.canvas = { scene: { id: "scene-a", grid: { size: 100 }, tokens: [token] } };
+  const controller = new TokenSpanWebInteractionController({
+    runtime: { getWebRuntimeService: () => service }
+  });
+
+  try {
+    controller.prime();
+    for (const action of ["destroy-web", "open-secret-door"]) {
+      crossingAction = action;
+      const destination = { x: token.x + 100, y: 0, elevation: 0 };
+      assert.equal(controller.handleTokenPreMoved(token, {
+        origin: { x: token.x, y: 0, elevation: 0 },
+        pending: { waypoints: [destination] }
+      }), null);
+      assert.equal(controller.handleTokenPreUpdated(token, destination, {}, "gm"), null);
+      token.x = destination.x;
+      assert.equal(controller.handleTokenUpdated(token, destination, {}, "gm"), null);
+      assert.equal(controller.snapshotsByTokenId.get(token.id).x, destination.x);
+    }
+  } finally {
+    globalThis.game = previousGame;
+    globalThis.canvas = previousCanvas;
+  }
+});
+
 test("GM token movement destroys every intersected intact span web once", () => {
   const previousGame = globalThis.game;
   const previousCanvas = globalThis.canvas;

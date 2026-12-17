@@ -11,6 +11,8 @@ import {
   normaliseSpanWebCrossingAction
 } from "../config/spanWebBehaviourContract.js";
 
+import { preservesWebsOnCrossing } from "../config/tokenWebConfiguration.js";
+
 const SOCKET_CHANNEL =
   `module.${MODULE_ID}`;
 
@@ -485,6 +487,7 @@ function handleTokenSpanMovementRequest({
 
   if (
     !tokenDocument ||
+    preservesWebsOnCrossing(tokenDocument) ||
     !requesterMayMoveToken(
       request.requesterUserId,
       tokenDocument
