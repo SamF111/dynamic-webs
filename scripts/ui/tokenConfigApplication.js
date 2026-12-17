@@ -54,14 +54,22 @@ function injectTokenConfigPage(application, token) {
   oldPage?.remove();
 
   const document = form.ownerDocument;
-  const control = document.createElement("button");
-  control.type = "button";
+  const control = document.createElement("a");
+  control.href = `#${TAB_ID}`;
+  control.style.textDecoration = "none";
+  control.dataset.action = "tab";
   control.dataset.tab = TAB_ID;
   control.dataset.group = TAB_GROUP;
-  control.setAttribute("aria-pressed", "false");
-  control.innerHTML = '<i class="fa-solid fa-spider" aria-hidden="true"></i> ';
-  control.append(MODULE_TITLE);
-  control.addEventListener("click", () => application.changeTab(TAB_ID, TAB_GROUP));
+  control.addEventListener("click", (event) => event.preventDefault());
+
+  const icon = document.createElement("i");
+  icon.className = "fa-solid fa-spider";
+  icon.inert = true;
+  const label = document.createElement("span");
+  label.textContent = MODULE_TITLE;
+  label.style.whiteSpace = "nowrap";
+  // Keep a break opportunity between the icon and the full label, as in Foundry's tabs.
+  control.append(icon, " ", label);
 
   const page = document.createElement("section");
   page.className = "tab";
