@@ -17,6 +17,8 @@ import {
   normaliseSpanWebCrossingAction
 } from "../config/spanWebBehaviourContract.js";
 
+import { preservesWebsOnCrossing } from "../config/tokenWebConfiguration.js";
+
 const MOVEMENT_SNAPSHOT_MAXIMUM_AGE_MS =
   10000;
 
@@ -157,6 +159,7 @@ export class TokenSpanWebInteractionController {
 
     if (
       !service ||
+      preservesWebsOnCrossing(tokenDocument) ||
       state?.active !==
         true ||
       crossingAction ===
@@ -337,6 +340,7 @@ export class TokenSpanWebInteractionController {
 
     if (
       !service ||
+      preservesWebsOnCrossing(tokenDocument) ||
       !hasWebTokenMovementChange(
         changed
       ) ||
@@ -470,6 +474,9 @@ export class TokenSpanWebInteractionController {
     options = {},
     userId = null
   ) {
+    const preservesWebs = preservesWebsOnCrossing(tokenDocument);
+    if (preservesWebs) this.stopVisualMovementTracker(tokenDocument.id);
+
     const service =
       this.runtime
         ?.getWebRuntimeService?.();
@@ -555,6 +562,7 @@ export class TokenSpanWebInteractionController {
     }
 
     if (
+      preservesWebs ||
       resolveCrossingAction(
         state
       ) ===

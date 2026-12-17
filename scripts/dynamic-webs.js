@@ -28,6 +28,8 @@ import {
   registerRegionConfigHooks
 } from "./ui/regionConfigApplication.js";
 
+import { registerTokenConfigHooks } from "./ui/tokenConfigApplication.js";
+
 import {
   reportDiagnostic
 } from "./diagnostics/diagnosticReporter.js";
@@ -377,7 +379,8 @@ function registerOptionalGmHooks() {
 
   for (const [label, register] of [
     ["Scene Configuration", registerSceneConfigHooks],
-    ["Region Configuration", registerRegionConfigHooks]
+    ["Region Configuration", registerRegionConfigHooks],
+    ["Token Configuration", registerTokenConfigHooks]
   ]) {
     try {
       registered = register() || registered;

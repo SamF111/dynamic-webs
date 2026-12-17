@@ -167,6 +167,12 @@ The crossing policy controls future token interaction only. Changing it does not
 
 Explicit whole-span destruction through the public API remains available independently of the Scene's automatic crossing policy. Corner, ground and carpet webs are unaffected by these Scene-wide controls.
 
+### Individual tokens
+
+In **Token Configuration → Dynamic Webs**, a GM can enable **Don’t break webs on movement** for an individual token. It defaults to off. When enabled, the token’s movement leaves span webs intact and cannot automatically open a closed web barrier. A barrier still blocks the token until it is opened or the web is destroyed.
+
+Set the same checkbox in **Prototype Token Configuration → Dynamic Webs** to give newly placed copies of an actor’s token this setting. Existing tokens keep their own settings.
+
 ## Scene maintenance
 
 The Scene **Span behaviour** section provides:
