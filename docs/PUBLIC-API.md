@@ -327,7 +327,7 @@ Returns the versioned generic interaction contract, including supported outcomes
 
 GM-only. Requests whole-web destruction. Only eligible intact wall-span webs are mutable; corner, ground and carpet webs remain immutable.
 
-When Scene span webs are indestructible, the result reports no change.
+Beginning with module 1.0.0, explicit API destruction is available under every Scene crossing action, including **No Action**. The Scene crossing action governs automatic token movement.
 
 ### `api.interactions.restoreWeb(webId, options = {})`
 
