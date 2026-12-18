@@ -1239,6 +1239,32 @@ test(
   }
 );
 
+test("explicit span destruction remains available when automatic crossings take no action", async () => {
+  const environment = createEnvironment({ webKind: "wall-span" });
+
+  try {
+    environment.scene.flags["dynamic-webs"].spanWebBehaviour = {
+      schemaVersion: 2,
+      crossingAction: "none",
+      secretDoor: false,
+      visionMode: "none"
+    };
+    environment.service.generateForActiveScene({
+      scene: environment.scene,
+      reason: "explicit-destruction-test"
+    });
+    assert.equal(environment.service.getState().spanWebBehaviour.crossingAction, "none");
+
+    const destroyed = environment.service.destroyWebs([environment.webId], { cause: "api" });
+    assert.equal(destroyed.changed, true);
+    assert.deepEqual(destroyed.destroyedWebIds, [environment.webId]);
+    await environment.service.flushMutableStatePersistence();
+    assert.deepEqual(environment.scene.flags["dynamic-webs"].mutableState.destroyedWebIds, [environment.webId]);
+  } finally {
+    environment.restore();
+  }
+});
+
 test(
   "destroying and restoring one span use incremental presentation without a full redraw",
   () => {
