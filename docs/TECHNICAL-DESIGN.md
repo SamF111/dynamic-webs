@@ -6,7 +6,7 @@ This document records the implementation contracts behind Dynamic Webs. User-fac
 
 - **Module ID:** `dynamic-webs`
 - **Runtime namespace:** `dynamicWebs`
-- **Current version:** `0.7.0`
+- **Current version:** `1.0.1`
 - **Public API version:** `1`
 - **Blueprint schema version:** `8`
 - **Diagnostic schema version:** `1`

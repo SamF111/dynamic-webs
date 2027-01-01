@@ -5,6 +5,7 @@ import {
 import {
   BASELINE_DIAGNOSTIC_SCHEMA_VERSION,
   MODULE_ID,
+  MODULE_VERSION,
   PUBLIC_API_VERSION,
   WEB_BLUEPRINT_SCHEMA_VERSION,
   WEB_MUTABLE_STATE_SCHEMA_VERSION
@@ -85,7 +86,7 @@ export function createBaselineDiagnosticReport({
       version:
         moduleRecord?.version ??
         moduleRecord?.manifest?.version ??
-        "0.7.0",
+        MODULE_VERSION,
       publicApiVersion:
         PUBLIC_API_VERSION,
       blueprintSchemaVersion:

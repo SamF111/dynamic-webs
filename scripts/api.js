@@ -1,5 +1,6 @@
 import {
   MODULE_ID,
+  MODULE_VERSION,
   PUBLIC_API_VERSION
 } from "./module/moduleConstants.js";
 
@@ -300,7 +301,7 @@ export function createPublicApi(
                 MODULE_ID
               )
               ?.version ??
-            "0.7.0",
+            MODULE_VERSION,
           webs:
             getPublicWebState(
               runtime

@@ -114,7 +114,7 @@ Important fields include:
 {
   moduleId: "dynamic-webs",
   ready: true,
-  moduleVersion: "0.7.0",
+  moduleVersion: "1.0.1",
   webs: { /* runtime diagnostic snapshot */ }
 }
 ```
