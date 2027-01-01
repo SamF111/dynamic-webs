@@ -1,6 +1,5 @@
 // D:/FoundryVTT/Data/modules/dynamic-webs/scripts/config/moduleSettings.js
 // Purpose: Register standalone module settings and organize their optional UI controls.
-import {activateOptionalCompanionLink} from "../ui/optionalCompanion.js";
 import {
   MODULE_ID,
   MODULE_TITLE
@@ -566,7 +565,7 @@ export function resetModuleSettingsRegistrationForTests() {
 }
 
 /**
- * Group Dynamic Webs settings into Ambient Critters-style collapsible sections.
+ * Group Dynamic Webs settings into collapsible sections.
  *
  * Foundry still owns form submission, permissions, reset behaviour, and setting
  * controls. Dynamic Webs only moves its existing rows into labelled details
@@ -1009,7 +1008,6 @@ function registerDefaultSettingsCategorisationHook(
         html,
         maintenanceActions
       );
-      activateOptionalCompanionLink(resolveSettingsConfigRoot(html));
     }
   );
 

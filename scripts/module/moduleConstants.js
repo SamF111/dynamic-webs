@@ -6,6 +6,9 @@ export const MODULE_ID =
 export const MODULE_TITLE =
   "Dynamic Webs";
 
+export const MODULE_VERSION =
+  "1.0.1";
+
 export const RUNTIME_KEY =
   "dynamicWebs";
 

@@ -4,7 +4,7 @@ This document collects validation, asset-generation and release-testing guidance
 
 ## Baseline versions
 
-- Module version: `0.7.0`
+- Module version: `1.0.1`
 - Public API version: `1`
 - Blueprint schema version: `8`
 - Diagnostic schema version: `1`
@@ -37,6 +37,10 @@ Automated validation does not replace live Foundry testing.
 Release validation should cover Foundry v13 and v14, including:
 
 - GM world defaults for new populations
+- A fresh GM session receives no promotional whisper and module settings show no promotion
+- The Dynamic Webs tab opens in place on a placed Token, a Prototype Token and a Scene without opening another browser tab or window
+- Toggle **Don’t break webs on movement** on a placed Token and its Prototype Token independently. Cancel, save with the tab active, reopen and reload. Check the saved values and watch for errors after the sheet closes.
+- With Ambient Critters enabled, switch directly between its tab and Dynamic Webs on Token, Prototype Token, Region and Scene sheets. Refresh and reopen each sheet. Check that exactly one tab and its matching controls are active and that saving Region tags preserves both modules' tags.
 - Preservation of existing Scene arrays and explicit `[]`
 - Maximum span-width boundaries
 - Adding, duplicating, reordering and removing populations

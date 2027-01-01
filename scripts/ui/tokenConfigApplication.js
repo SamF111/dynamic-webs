@@ -15,8 +15,7 @@ export function registerTokenConfigHooks() {
     const onRender = prototype?._onRender;
     if (typeof onRender !== "function" || patchedClasses.has(sheet)) continue;
 
-    // As in Ambient Critters, add the page after Foundry renders its token
-    // form and let Foundry submit the direct token flag for either sheet.
+    // Let Foundry submit the direct token flag for either sheet.
     prototype._onRender = async function (...args) {
       await onRender.apply(this, args);
       try {
@@ -54,13 +53,12 @@ function injectTokenConfigPage(application, token) {
   oldPage?.remove();
 
   const document = form.ownerDocument;
+  // Match native tabs. Foundry opens every a[href] in a separate window.
   const control = document.createElement("a");
-  control.href = `#${TAB_ID}`;
   control.style.textDecoration = "none";
   control.dataset.action = "tab";
   control.dataset.tab = TAB_ID;
   control.dataset.group = TAB_GROUP;
-  control.addEventListener("click", (event) => event.preventDefault());
 
   const icon = document.createElement("i");
   icon.className = "fa-solid fa-spider";
@@ -91,9 +89,17 @@ function injectTokenConfigPage(application, token) {
   input.disabled = application.isEditable === false;
   page.querySelector("label").htmlFor = controlId;
 
+  // Mirror Foundry's current selection on re-render. Calling changeTab here
+  // can queue a v14 tab change that runs after the sheet closes on save.
+  if (application.tabGroups?.[TAB_GROUP] === TAB_ID) {
+    // A tab injected earlier may have made itself active while ours was absent.
+    for (const sibling of form.querySelectorAll('.tabs [data-tab][data-group="sheet"].active, .tab[data-group="sheet"].active')) {
+      sibling.classList.remove("active");
+      if (sibling.hasAttribute("aria-selected")) sibling.setAttribute("aria-selected", "false");
+    }
+    control.classList.add("active");
+    page.classList.add("active");
+  }
   navigation.append(control);
   nativePage.parentElement.append(page);
-  if (application.tabGroups?.[TAB_GROUP] === TAB_ID) {
-    application.changeTab(TAB_ID, TAB_GROUP, { force: true, updatePosition: false });
-  }
 }

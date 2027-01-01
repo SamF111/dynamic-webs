@@ -2,6 +2,7 @@
 // Purpose: verify release metadata stays aligned with the standalone module.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { MODULE_VERSION } from "../scripts/module/moduleConstants.js";
 
 import {
   readFile
@@ -38,6 +39,7 @@ test(
     );
 
     assert.match(moduleManifest.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u);
+    assert.equal(MODULE_VERSION, moduleManifest.version);
 
     assert.equal(
       packageManifest.version,

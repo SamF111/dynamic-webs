@@ -19,7 +19,7 @@ https://github.com/user-attachments/assets/f60c0b25-cd5a-46a0-81de-a3e9aa05067c
 
 I built Dynamic Webs for my own game because I wanted scenes to feel more lived-in. I had a large spider battle in the works as GM, and drawing or placing every web by hand was not how I wanted to spend my preparation time.
 
-The web system originally lived inside [Ambient Critters](https://github.com/SamF111/ambient-critters), another Foundry VTT module I am working on. As it gained its own generation, Scene controls, Regions, floors, interactions and destructible passage webs, it became clear that it had grown into a module of its own. I split it out, kept it independent, and decided to share it for other GMs who want the same sort of environmental detail.
+The web system started as part of the spider behaviour in Ambient Critters. Once it had its own Scene controls, Region support and destructible passage webs, I split it out so other GMs could use it independently.
 
 ## What it adds
 
@@ -100,11 +100,9 @@ Change the walls, Regions, population settings or span reach and the affected we
 
 ## Integration with other modules
 
-[Ambient Critters](https://github.com/SamF111/ambient-critters) brings animated spiders and other small wildlife to your Scenes. Its optional Dynamic Webs integration lets spiders use suitable generated webs and allows small critters to become trapped in them. Both modules also work independently.
-
 Dynamic Webs is intentionally creature-agnostic. It knows where the webs are and can report when an entity reaches or crosses them, but it does not decide whether a spider ignores a web, a fly becomes trapped, or a construct tears through it.
 
-Other modules can use the stable version-1 public API for spatial queries, generic movement checks, whole-span destruction and transient captured-web visuals. Dynamic Webs does not require Ambient Critters, and consumers must not import its internal source files.
+Other modules can use the stable version-1 public API for spatial queries, generic movement checks, whole-span destruction and transient captured-web visuals. Consumers must not import internal Dynamic Webs source files.
 
 See the [Public API documentation](docs/PUBLIC-API.md) for the complete integration contract.
 
@@ -114,7 +112,7 @@ See the [Public API documentation](docs/PUBLIC-API.md) for the complete integrat
 - **Game systems:** system-independent
 - **Foundry v13 floors:** optional support through theripper93's Levels
 - **Foundry v14 floors:** native Scene elevation support
-- **Current module version:** `0.7.0`
+- **Current module version:** `1.0.1`
 - **Public API version:** `1`
 
 ## Documentation
